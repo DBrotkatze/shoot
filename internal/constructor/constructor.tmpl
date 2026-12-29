@@ -98,6 +98,7 @@ type {{$Marshal}} struct { {{"\n"}}
 	{{- end -}}
 }
 
+{{if or .JSONGetterList .ExportedList -}}
 // MarshalJSON serializes type {{$TypeName}} to json bytes
 func ({{$this}} {{$TypeName}})MarshalJSON()([]byte, error) {
 	data := _json_{{$TypeName}}{  {{"\n"}}
@@ -110,7 +111,8 @@ func ({{$this}} {{$TypeName}})MarshalJSON()([]byte, error) {
 	}
 	return json.Marshal(data)
 }
-
+{{end}}
+{{if or .JSONSetterList .ExportedList -}}
 // UnmarshalJSON deserializes json bytes to type {{$TypeName}}
 func ({{$this}} *{{$TypeName}})UnmarshalJSON(data []byte) error {
 	var {{camelCase $.TypeName}}_ _json_{{$TypeName}}
@@ -125,6 +127,7 @@ func ({{$this}} *{{$TypeName}})UnmarshalJSON(data []byte) error {
 	{{- end -}} 
 	return nil
 }
+{{end}}
 {{end}}
 
 {{if .GetSet -}}
